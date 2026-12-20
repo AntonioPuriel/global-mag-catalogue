@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global MAG catalogue of oiled environments: pilot tree</title>
+<meta name="description" content="Interactive tree of the pilot: @TOTAL@ species-level genomes from two oil-spill studies, with filters by hydrocarbon genes, study and novelty.">
+<style>
+:root{--bg:#f3f5ef;--surface:#fff;--fg:#1d2419;--muted:#5d6757;--line:#d8ddcd;--accent:#5b6e2c;--rust:#a3552f;--empty:#eef0e8;--branch:#7b8573;
+--p0:#257de0;--p1:#f47230;--p2:#00b894;--p3:#f2a600;--p4:#ee7fac;--p5:#008a17;--p6:#6a4ce2;--p7:#b9beb2;
+--sMH:#9db36a;--sBB:#a3552f;--sboth:#1d2419;--n0:#dfe3d6;--n1:#9aa88a;--n2:#3d4a2c;--q0:#dfe3d6;--q1:#5b6e2c;--gene:#5b6e2c;--a1:#d98a5f;--a2:#8a6fb0;--a3:#6b2410;color-scheme:light}
+html.dark{--bg:#141812;--surface:#1c2119;--fg:#e8ecdf;--muted:#9aa58f;--line:#323b2b;--accent:#b5c97a;--rust:#e09068;--empty:#262c21;--branch:#7f8a75;
+--p0:#338ced;--p1:#e76624;--p2:#00a888;--p3:#d28e05;--p4:#e24d8b;--p5:#0aac23;--p6:#9887ef;--p7:#5b6353;
+--sMH:#7d9148;--sBB:#e09068;--sboth:#f4f7ec;--n0:#39422f;--n1:#7c8b68;--n2:#dbe6c0;--q0:#39422f;--q1:#b5c97a;--gene:#b5c97a;--a1:#c4703f;--a2:#a58fd0;--a3:#ffd9c2;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "IBM Plex Sans",system-ui,"Segoe UI",sans-serif}
+html[lang=en] .es,html[lang=es] .en{display:none}
+main{max-width:1240px;margin:0 auto;padding:40px 20px 64px}
+.text{max-width:760px}
+h1,h2{font-family:Literata,Georgia,serif;line-height:1.2;text-wrap:balance}
+h1{font-size:2.2rem;margin:0 0 12px}h2{font-size:1.35rem;margin:44px 0 10px}
+p{margin:0 0 12px}a{color:var(--accent)}.lead{font-size:1.12rem}.muted{color:var(--muted)}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.tools{display:flex;gap:6px;flex:none}
+button,input,select{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px}
+button{padding:7px 11px;cursor:pointer}button:hover{border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bulb svg{display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.bulb .glass{fill:#f5c542}.bulb .rays{stroke:#c8890f}html.dark .bulb .glass{fill:none}html.dark .bulb .rays{display:none}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;margin-top:24px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.stage{position:relative;overflow:hidden}
+#svg{display:block;width:100%;aspect-ratio:1;touch-action:pan-y;cursor:crosshair}
+#svg.zoomed{touch-action:none;cursor:grab}#svg.drag{cursor:grabbing}
+#svg text{font:600 15px "IBM Plex Sans",system-ui,"Segoe UI",sans-serif;fill:var(--fg)}
+#svg .num{font-size:10.5px;fill:var(--muted)}
+.zoom{position:absolute;right:10px;top:10px;display:flex;gap:4px}.zoom button{width:36px;height:36px;padding:0}
+.side{display:grid;gap:14px}.side>.panel{padding:14px 16px}
+fieldset{border:0;margin:0 0 12px;padding:0}legend{padding:0;font-weight:600;font-size:.88rem;margin-bottom:3px}
+fieldset div label{display:flex;align-items:center;gap:7px;font-size:.88rem;line-height:1.65;cursor:pointer}
+fieldset label span.n{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
+input[type=checkbox]{accent-color:var(--accent);margin:0}
+#q,#ph{width:100%;padding:6px 9px;font-size:.9rem}
+#count{font-weight:600}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#card{min-height:345px;font-size:.9rem;line-height:1.5}#card h3{margin:0 0 4px;font:600 1.08rem/1.3 Literata,Georgia,serif;overflow-wrap:anywhere}
+#card dl{display:grid;grid-template-columns:auto 1fr;gap:1px 12px;margin:8px 0 0}#card dt{color:var(--muted)}#card dd{margin:0;overflow-wrap:anywhere}
+#card .tax{color:var(--muted);font-size:.82rem;overflow-wrap:anywhere}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px 24px;padding:16px;margin-top:16px;font-size:.88rem}
+.key b{display:block;margin-bottom:2px}.key div div{display:flex;align-items:center;gap:7px;line-height:1.6}
+.sw{width:12px;height:12px;border-radius:2px;flex:none;border:1px solid var(--line)}
+details{margin-top:16px;padding:12px 16px}summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.scroll{overflow:auto;max-height:460px;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:.85rem;font-variant-numeric:tabular-nums}
+th,td{padding:6px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}td.r,th.r{text-align:right}
+thead th{position:sticky;top:0;background:var(--surface);color:var(--muted)}
+td button{border:0;padding:0;background:none;color:var(--accent);text-decoration:underline}
+@media(max-width:940px){.app{grid-template-columns:minmax(0,1fr)}.app>div{display:contents}.stage{order:1}#card{order:2;min-height:0!important;padding:14px 16px}#filters{order:3;padding:14px 16px}.key{order:4;margin:0;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.zoom{position:static;justify-content:flex-end;padding:8px 8px 0}h1{font-size:1.7rem}}
+</style>
+<script>
+(function(){var t,l;try{t=localStorage.getItem('ecotypes_theme');l=localStorage.getItem('catalogue_lang')}catch(e){}
+if(t?t=='dark':matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.classList.add('dark');
+if(l=='es')document.documentElement.lang='es'})();
+</script>
+</head>
+<body><main>
+<header><h1><span class="en">Global MAG catalogue of oiled environments</span><span class="es">Catálogo global de MAGs de ambientes con petróleo</span></h1>
+<div class="tools"><button id="lang" type="button" aria-label="English / Español"><span class="en">ES</span><span class="es">EN</span></button>
+<button id="theme" class="bulb" type="button" title="Light / dark" aria-label="Light / dark"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g class="rays"><path d="M12 1v1.6M3.6 4.6l1.2 1.1M20.4 4.6l-1.2 1.1M1.6 11.5h1.7M20.7 11.5h1.7"/></g><path class="glass" d="M12 5a6 6 0 0 0-3.8 10.6c.8.7 1.3 1.5 1.3 2.4h5c0-.9.5-1.7 1.3-2.4A6 6 0 0 0 12 5z"/><path d="M9.7 20.4h4.6M10.8 22.6h2.4"/></svg></button></div></header>
+<div class="text">
+<p class="lead"><span class="en">Which microbes live in oiled sediment, and which of them can attack hydrocarbons? This pilot joins the metagenome-assembled genomes (MAGs) of two oil-spill studies into @TOTAL@ species and places the bacteria in one tree.</span><span class="es">¿Qué microbios viven en el sedimento con petróleo y cuáles pueden atacar los hidrocarburos? Este piloto junta los genomas ensamblados de metagenomas (MAGs) de dos estudios de derrames en @TOTAL@ especies y pone las bacterias en un solo árbol.</span></p>
+<p class="muted"><span class="en">Move over the tree to read a species; click to keep it. The filters dim the rest.</span><span class="es">Pasa el ratón por el árbol para ver una especie; haz clic para fijarla. Los filtros atenúan las demás.</span></p>
+</div>
+
+<div class="app">
+<div>
+<div class="panel stage"><svg id="svg" viewBox="-530 -530 1060 1060" role="img" aria-label="Circular tree of @BAC@ bacterial species with nine rings of attributes. The same data are in the table below."></svg>
+<div class="zoom"><button type="button" id="zi" aria-label="Zoom in">+</button><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zr" aria-label="Reset zoom">⟲</button></div></div>
+<div class="panel key" id="key"></div>
+</div>
+<div class="side">
+<div class="panel" id="card"></div>
+<div class="panel" id="filters">
+<div class="row" style="margin-bottom:10px"><span id="count" aria-live="polite"></span><button type="button" id="clear"><span class="en">Clear</span><span class="es">Limpiar</span></button></div>
+<fieldset><legend><label for="q"><span class="en">Name or taxonomy</span><span class="es">Nombre o taxonomía</span></label></legend><input id="q" type="search" placeholder="Cycloclasticus"></fieldset>
+<fieldset><legend><label for="ph"><span class="en">Phylum</span><span class="es">Filo</span></label></legend><select id="ph"></select></fieldset>
+<div id="boxes"></div>
+</div></div></div>
+
+<details class="panel"><summary><span class="en">Table of the matching species</span><span class="es">Tabla de las especies que cumplen</span></summary>
+<p style="margin:10px 0 0"><button type="button" id="tsv"><span class="en">Download as TSV</span><span class="es">Descargar en TSV</span></button></p>
+<div class="scroll"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div></details>
+
+<div class="text">
+<h2><span class="en">What the data are</span><span class="es">Qué datos son</span></h2>
+<p><span class="en">Two public studies of crude oil in beach sediment from Singapore, reprocessed from raw reads with <a href="https://github.com/AntonioPuriel/mag-pipeline">mag-pipeline</a>: the Marine Honour spill (PRJNA1263040, MH, 281 species-level MAGs) and oiled-sand microcosms (PRJNA1340876, BB, 671). Clustering both sets at 95 % ANI leaves @TOTAL@ species: @BAC@ bacteria, in the tree, and @ARC@ archaea, in the table below. @SHARED@ species were found in both studies.</span><span class="es">Dos estudios públicos de petróleo crudo en sedimento de playa de Singapur, reprocesados desde las lecturas con <a href="https://github.com/AntonioPuriel/mag-pipeline">mag-pipeline</a>: el derrame del Marine Honour (PRJNA1263040, MH, 281 MAGs a nivel de especie) y microcosmos de arena con petróleo (PRJNA1340876, BB, 671). Al agrupar los dos conjuntos al 95 % de ANI quedan @TOTAL@ especies: @BAC@ bacterias, en el árbol, y @ARC@ arqueas, en la tabla de abajo. @SHARED@ especies aparecen en los dos estudios.</span></p>
+<h2><span class="en">How to read it</span><span class="es">Cómo leerlo</span></h2>
+<p><strong><span class="en">These are preliminary results of a pilot.</span><span class="es">Son resultados preliminares de un piloto.</span></strong></p>
+<ul>
+<li><span class="en"><b>A gene is potential, not activity.</b> The alkane, aromatic and plastic rings come from broad HADEG categories, which include genes of common central pathways. The activation ring is stricter: at least one enzyme that starts the attack on the hydrocarbon.</span><span class="es"><b>Un gen es potencial, no actividad.</b> Los anillos de alcanos, aromáticos y plásticos salen de categorías amplias de HADEG, que incluyen genes de rutas centrales comunes. El anillo de activación es más estricto: al menos una enzima que inicia el ataque al hidrocarburo.</span></li>
+<li><span class="en"><b>An empty cell is not proof of absence.</b> Genomes are at least 50 % complete, so a gene may simply be missing from the bin.</span><span class="es"><b>Una celda vacía no prueba la ausencia.</b> Los genomas tienen al menos 50 % de completitud: el gen puede faltar solo en el bin.</span></li>
+<li><span class="en"><b>“New” means without a name in GTDB r232</b> at that rank.</span><span class="es"><b>«Nuevo» quiere decir sin nombre en GTDB r232</b> en ese rango.</span></li>
+<li><span class="en"><b>The two studies are not independent.</b> They use sediment from the same beach, and the six T0 samples of BB are the same reads as T2 of MH.</span><span class="es"><b>Los dos estudios no son independientes.</b> Usan sedimento de la misma playa, y las seis muestras T0 de BB son las mismas lecturas que las T2 de MH.</span></li>
+</ul>
+<h2><span class="en">Methods</span><span class="es">Métodos</span></h2>
+<p><span class="en">Representatives chosen with galah (95 % ANI; CheckM2 completeness ≥ 50 %, contamination ≤ 10 %). De novo tree of the bac120 markers: GTDB-Tk identify and align, FastTree WAG+G, approximate midpoint root. Taxonomy: GTDB r232. Hydrocarbon genes: HADEG and CANT-HYD.</span><span class="es">Representantes elegidos con galah (95 % de ANI; completitud ≥ 50 % y contaminación ≤ 10 % con CheckM2). Árbol de novo de los marcadores bac120: GTDB-Tk identify y align, FastTree WAG+G, raíz aproximada en el punto medio. Taxonomía: GTDB r232. Genes de hidrocarburos: HADEG y CANT-HYD.</span></p>
+<h2><span class="en">Archaea</span><span class="es">Arqueas</span></h2>
+</div>
+<div class="panel scroll"><table><thead><tr><th><span class="en">Genome</span><span class="es">Genoma</span></th><th><span class="en">Study</span><span class="es">Estudio</span></th><th><span class="en">Phylum</span><span class="es">Filo</span></th><th><span class="en">Family</span><span class="es">Familia</span></th><th><span class="en">Genus</span><span class="es">Género</span></th><th class="r"><span class="en">Completeness (%)</span><span class="es">Completitud (%)</span></th><th class="r"><span class="en">Contamination (%)</span><span class="es">Contaminación (%)</span></th></tr></thead><tbody>@ARCHROWS@</tbody></table></div>
+<p class="muted" style="margin-top:32px">Antonio Puriel Hernández · <a href="https://antoniopuriel.github.io">antoniopuriel.github.io</a> · <a href="https://antoniopuriel.github.io/ecotypes/">ecotypes</a></p>
+</main>
+<script>
+const D=@JSON@;
+</script>
+<script>
+@APP@
+</script>
+</body></html>
